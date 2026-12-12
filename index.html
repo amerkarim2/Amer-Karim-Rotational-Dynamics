@@ -110,7 +110,7 @@ function runInertia(){
       row('ذراع القوة (m)',f(t.leverArm))+
       row('العجلة الزاوية (rad/s²)',f(a.alpha))+
       '</table>'+
-      '<p class="big">I = <span class="ltr">'+f(i.inertia)+'</span> kg m² والعجلة <span class="ltr">'+f(a.alpha)+'</span> rad/s²</p>';
+      '<p class="big">عزم القصور الذاتي <span class="ltr">'+f(i.inertia)+' kg m²</span> والعجلة الزاوية <span class="ltr">'+f(a.alpha)+' rad/s²</span></p>';
   }catch(e){fail('inertiaout',e);}
 }
 function runMotion(){
