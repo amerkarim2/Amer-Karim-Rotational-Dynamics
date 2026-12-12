@@ -1,69 +1,57 @@
-# Amer Karim - Rotational Dynamics
+# Amer Karim — Rotational Dynamics
 
-The Thanawiya rotational mechanics chapter as a working page: the moment of inertia of the standard
-shapes, the parallel axis theorem, torque, angular acceleration, angular momentum, rotational kinetic
-energy, work and power, and a body rolling down a slope. Every number on the page comes from `lib.js`,
-the file the test suite runs.
+The rotational-mechanics chapter as a working page: the moment of inertia of the standard shapes, the torque a
+force gives at any angle, the angular acceleration that follows, the energy and angular momentum of a spinning
+body, and a body rolling without slipping.
 
-Built by **Amer Karim**.
+Live page: <https://amerkarim2.github.io/Amer-Karim-Rotational-Dynamics/>
 
-- Live page: https://amerkarim114-hab.github.io/Amer-Karim-Rotational-Dynamics/
-- Source: https://github.com/amerkarim114-hab/Amer-Karim-Rotational-Dynamics
+Every number on the page comes from `lib.js`, the same file the test suite runs, so the page and the tests
+cannot drift apart.
 
-## The formulas
+## What it does
 
-```
-point      I = m r²            disc        I = ½ m r²         hoop     I = m r²
-solid sphere I = ⅖ m r²        shell       I = ⅔ m r²
-rod about centre I = m L²/12   rod about end I = m L²/3
-plate      I = m (a² + b²)/12  parallel axis I' = I + m d²
-τ = I α        L = I ω         K = ½ I ω²      W = τ θ      P = τ ω
-rolling:  a = g sin θ / (1 + k),  k = I / (m r²),  v = √(2 a L)
-```
+- **The moment of inertia** of seven standard shapes (thin ring, disc, solid sphere, thin hollow sphere, rod about
+  its middle, rod about its end), each written as its factor times m r², so the factor is visible rather than
+  hidden in a number.
+- **The torque** F r sin θ with the lever arm r sin θ beside it, so the reason a force at 30° gives half the torque
+  of the same force at 90° is on the page.
+- **The angular acceleration** α = τ/I, and from rest the angular speed, the angle turned, the number of turns, the
+  rotational kinetic energy and the angular momentum.
+- **A rolling body**: v = ωr, the rotational and translational energies kept apart with the total and the share
+  the rotation takes, which is what makes a ring roll down a slope more slowly than a disc.
+- Refusals: a shape that is not in the table, a zero or negative mass, radius or time, a zero inertia where a
+  division is needed, and text where a number belongs.
 
-## Worked examples the tests assert
+## Worked cases
 
-- **Moments of inertia (m = 2 kg, r = 3 m):** point **18**, disc **9**, hoop **18**, solid sphere
-  **7.2**, hollow sphere **12**.
-- **Rod of 6 kg and 2 m:** about its centre **2**, about its end **8**, exactly four times as much.
-- **Plate 12 kg, 2 m by 4 m:** **20**.
-- **Parallel axis:** a disc of I = 1 shifted 3 m with m = 2 becomes **19**.
-- **Torque and friends:** τ = 4 × 3 = **12 N·m**; α = 12/4 = **3 rad/s²**; L = 4 × 5 = **20**;
-  K = ½ × 4 × 25 = **50 J**; W = 6 × 2 = **12 J**; P = 6 × 5 = **30 W**.
-- **A solid sphere rolling down 30°:** a = **3.5 m/s²** (g sin θ / 1.4), and the kinetic energy at the
-  bottom equals the potential energy lost.
-- **Order of speed down a slope:** a hoop (k = 1) is slower than a disc (k = ½), which is slower than a
-  solid sphere (k = ⅖), and the tests assert both the order and the exact accelerations.
+- A thin ring of 2 kg at 0.5 m has I = 0.5 kg m²; a disc of the same mass and radius has 0.25, and a solid sphere
+  0.2, which is the ranking questions ask for.
+- A force of 10 N at 0.5 m gives 5 N m at 90°, 2.5 N m at 30° and nothing at 0°.
+- A disc of 2 kg and 0.5 m spinning at 4 rad/s rolls at 2 m/s with 2 J of rotation and 4 J of translation.
 
-## What the tests also check
+## What it does not do
 
-- 200 seeded shapes, masses, radii, slopes and lengths: the kinetic energy at the bottom (linear plus
-  rotational) equals the potential energy lost, and the acceleration obeys the k relation.
-- Refusals: a missing or zero parameter, an unknown shape, a shape that cannot roll (a rod), an angle
-  outside 0 to 90 degrees, a non-number, and a non-positive moment of inertia.
+No moment of inertia about a shifted axis (the parallel-axis theorem is not applied for you), no angular
+momentum conservation in collisions, no friction or slipping, and no torques that change with time.
 
-This repo needed no bug fix in the library: the suite passed against the shipped code.
+## Why the numbers can be trusted
 
-## Tests
-
-```bash
-npm test          # node --test, 9 groups
-```
-
-## Layout
+`lib.js` holds the maths and is loaded by both the page and the suite. The suite checks six shapes' inertias, that
+doubling the radius quadruples the inertia and doubling the mass doubles it, four torques at different angles
+with the lever arm, two angular accelerations, the energy and angular momentum, a wheel from rest, a rolling disc
+with both energies and their sum, every refusal, and that the file defines its global in a bare context with no
+module.
 
 ```
-index.html   the page: the shape picker, the rotational quantities, the rolling slope
-lib.js       the library (browser global, or require in Node)
-test/        node:test suite against lib.js
+npm test
 ```
 
-## Limits
+## Files
 
-- Rigid bodies, rolling without slipping, and a slope with no rolling resistance.
-- The shapes are the standard textbook ones; a general body needs its I typed in.
-- No angular momentum conservation problems or gyroscopes.
+- `lib.js` — the maths, no DOM, works in the page and in Node.
+- `index.html` — the page, three sections, Arabic labels, numbers isolated left to right.
+- `test/rotation.test.mjs` — the suite.
+- `.github/workflows/ci.yml` — runs the suite on Node 18, 20 and 22 and checks the page still loads `lib.js`.
 
-## License
-
-MIT, Copyright (c) 2026 Amer Karim. See [LICENSE](LICENSE).
+MIT licensed.

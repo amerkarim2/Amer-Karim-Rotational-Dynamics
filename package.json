@@ -2,11 +2,9 @@
   "name": "amer-karim-rotational-dynamics",
   "version": "1.0.0",
   "private": true,
-  "description": "Moment of inertia, torque, angular momentum and rolling for Thanawiya physics, by Amer Karim",
+  "description": "Rotational dynamics by Amer Karim: the moment of inertia of the standard shapes, the torque a force gives at an angle, the angular acceleration, the rotational energy and momentum, and a body that rolls",
   "type": "commonjs",
-  "scripts": {
-    "test": "node --test"
-  },
+  "scripts": { "test": "node --test" },
   "license": "MIT",
   "author": "Amer Karim"
 }
